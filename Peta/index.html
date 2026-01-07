@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <link rel="stylesheet" href="http://unpkg.com/leaflet@1.0.3/dist/leaflet.css">
+        <link rel="stylesheet" href="css/qgis2web.css">
+        <link rel="stylesheet" href="css/leaflet-measure.css">
+        <style>
+        html, body, #map {
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            margin: 0;
+        }
+        </style>
+        <title></title>
+    </head>
+    <body>
+        <div id="map">
+        </div>
+        <script src="js/qgis2web_expressions.js"></script>
+        <script src="http://unpkg.com/leaflet@1.0.3/dist/leaflet.js"></script>
+        <script src="js/leaflet.rotatedMarker.js"></script>
+        <script src="js/leaflet.pattern.js"></script>
+        <script src="js/leaflet-hash.js"></script>
+        <script src="js/Autolinker.min.js"></script>
+        <script src="js/rbush.min.js"></script>
+        <script src="js/labelgun.min.js"></script>
+        <script src="js/labels.js"></script>
+        <script src="js/leaflet-measure.js"></script>
+        <script src="data/BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1.js"></script>
+        <script>
+        var highlightLayer;
+        function highlightFeature(e) {
+            highlightLayer = e.target;
+
+            if (e.target.feature.geometry.type === 'LineString') {
+              highlightLayer.setStyle({
+                color: '#ffff00',
+              });
+            } else {
+              highlightLayer.setStyle({
+                fillColor: '#ffff00',
+                fillOpacity: 1
+              });
+            }
+            highlightLayer.openPopup();
+        }
+        var map = L.map('map', {
+            zoomControl:true, maxZoom:28, minZoom:10
+        })
+        var hash = new L.Hash(map);
+        map.attributionControl.addAttribution('<a href="https://github.com/tomchadwin/qgis2web" target="_blank">qgis2web</a>');
+        var measureControl = new L.Control.Measure({
+            primaryLengthUnit: 'feet',
+            secondaryLengthUnit: 'miles',
+            primaryAreaUnit: 'sqfeet',
+            secondaryAreaUnit: 'sqmiles'
+        });
+        measureControl.addTo(map);
+        var bounds_group = new L.featureGroup([]);
+        function setBounds() {
+            if (bounds_group.getLayers().length) {
+                map.fitBounds(bounds_group.getBounds());
+            }
+        }
+        var overlay_OSMStandard_0 = L.tileLayer('http://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            opacity: 1.0
+        });
+        overlay_OSMStandard_0.addTo(map);
+        map.addLayer(overlay_OSMStandard_0);
+        function pop_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    for (i in e.target._eventParents) {
+                        e.target._eventParents[i].resetStyle(e.target);
+                    }
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['WADMKC'] !== null ? Autolinker.link(String(feature.properties['WADMKC'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">dijual</th>\
+                        <td>' + (feature.properties['dijual'] !== null ? Autolinker.link(String(feature.properties['dijual'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">knsms pr</th>\
+                        <td>' + (feature.properties['knsms pr'] !== null ? Autolinker.link(String(feature.properties['knsms pr'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">luas lahan</th>\
+                        <td>' + (feature.properties['luas lahan'] !== null ? Autolinker.link(String(feature.properties['luas lahan'])) : '') + '</td>\
+                    </tr>\
+                </table>';
+            layer.bindPopup(popupContent, {maxHeight: 400});
+        }
+
+        function style_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1_0(feature) {
+            switch(String(feature.properties['dijual'])) {
+                case '40.75':
+                    return {
+                pane: 'pane_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(237,248,251,1.0)',
+            }
+                    break;
+                case '41.11':
+                    return {
+                pane: 'pane_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(226,244,246,1.0)',
+            }
+                    break;
+                case '48.24':
+                    return {
+                pane: 'pane_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(214,240,241,1.0)',
+            }
+                    break;
+                case '58.54':
+                    return {
+                pane: 'pane_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(202,235,236,1.0)',
+            }
+                    break;
+                case '59.2':
+                    return {
+                pane: 'pane_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(190,231,231,1.0)',
+            }
+                    break;
+                case '59.47':
+                    return {
+                pane: 'pane_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(178,226,226,1.0)',
+            }
+                    break;
+                case '60.15':
+                    return {
+                pane: 'pane_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(163,220,214,1.0)',
+            }
+                    break;
+                case '62.38':
+                    return {
+                pane: 'pane_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(148,214,201,1.0)',
+            }
+                    break;
+                case '64.81':
+                    return {
+                pane: 'pane_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(132,207,189,1.0)',
+            }
+                    break;
+                case '66.47':
+                    return {
+                pane: 'pane_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(117,201,177,1.0)',
+            }
+                    break;
+                case '67.64':
+                    return {
+                pane: 'pane_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(102,194,164,1.0)',
+            }
+                    break;
+                case '71.13':
+                    return {
+                pane: 'pane_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(90,188,150,1.0)',
+            }
+                    break;
+                case '71.59':
+                    return {
+                pane: 'pane_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(79,181,136,1.0)',
+            }
+                    break;
+                case '73.26':
+                    return {
+                pane: 'pane_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(67,175,123,1.0)',
+            }
+                    break;
+                case '74.25':
+                    return {
+                pane: 'pane_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(55,169,109,1.0)',
+            }
+                    break;
+                case '75.86':
+                    return {
+                pane: 'pane_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(44,162,95,1.0)',
+            }
+                    break;
+                case '76.62':
+                    return {
+                pane: 'pane_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(35,151,85,1.0)',
+            }
+                    break;
+                case '79.2':
+                    return {
+                pane: 'pane_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(26,141,74,1.0)',
+            }
+                    break;
+                case '89.88':
+                    return {
+                pane: 'pane_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(17,130,64,1.0)',
+            }
+                    break;
+                case '91.93':
+                    return {
+                pane: 'pane_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(8,120,54,1.0)',
+            }
+                    break;
+                default:
+                    return {
+                pane: 'pane_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(0,109,44,1.0)',
+            }
+                    break;
+            }
+        }
+        map.createPane('pane_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1');
+        map.getPane('pane_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1').style.zIndex = 401;
+        map.getPane('pane_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1').style['mix-blend-mode'] = 'normal';
+        var layer_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1 = new L.geoJson(json_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1, {
+            attribution: '<a href=""></a>',
+            pane: 'pane_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1',
+            onEachFeature: pop_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1,
+            style: style_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1_0,
+        });
+        bounds_group.addLayer(layer_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1);
+        map.addLayer(layer_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1);
+        var baseMaps = {};
+        L.control.layers(baseMaps,{'Batas Kecamatan Berdasarkan Persentase Dijual Seluruhnya<br /><table><tr><td style="text-align: center;"><img src="legend/BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1_40750.png" /></td><td>40.75</td></tr><tr><td style="text-align: center;"><img src="legend/BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1_41111.png" /></td><td>41.11</td></tr><tr><td style="text-align: center;"><img src="legend/BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1_48242.png" /></td><td>48.24</td></tr><tr><td style="text-align: center;"><img src="legend/BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1_58543.png" /></td><td>58.54</td></tr><tr><td style="text-align: center;"><img src="legend/BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1_5924.png" /></td><td>59.2</td></tr><tr><td style="text-align: center;"><img src="legend/BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1_59475.png" /></td><td>59.47</td></tr><tr><td style="text-align: center;"><img src="legend/BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1_60156.png" /></td><td>60.15</td></tr><tr><td style="text-align: center;"><img src="legend/BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1_62387.png" /></td><td>62.38</td></tr><tr><td style="text-align: center;"><img src="legend/BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1_64818.png" /></td><td>64.81</td></tr><tr><td style="text-align: center;"><img src="legend/BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1_66479.png" /></td><td>66.47</td></tr><tr><td style="text-align: center;"><img src="legend/BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1_676410.png" /></td><td>67.64</td></tr><tr><td style="text-align: center;"><img src="legend/BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1_711311.png" /></td><td>71.13</td></tr><tr><td style="text-align: center;"><img src="legend/BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1_715912.png" /></td><td>71.59</td></tr><tr><td style="text-align: center;"><img src="legend/BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1_732613.png" /></td><td>73.26</td></tr><tr><td style="text-align: center;"><img src="legend/BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1_742514.png" /></td><td>74.25</td></tr><tr><td style="text-align: center;"><img src="legend/BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1_758615.png" /></td><td>75.86</td></tr><tr><td style="text-align: center;"><img src="legend/BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1_766216.png" /></td><td>76.62</td></tr><tr><td style="text-align: center;"><img src="legend/BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1_79217.png" /></td><td>79.2</td></tr><tr><td style="text-align: center;"><img src="legend/BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1_898818.png" /></td><td>89.88</td></tr><tr><td style="text-align: center;"><img src="legend/BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1_919319.png" /></td><td>91.93</td></tr><tr><td style="text-align: center;"><img src="legend/BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1_20.png" /></td><td></td></tr></table>': layer_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1,"OSM Standard": overlay_OSMStandard_0,}).addTo(map);
+        setBounds();
+        var i = 0;
+        layer_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1.eachLayer(function(layer) {
+            var context = {
+                feature: layer.feature,
+                variables: {}
+            };
+            layer.bindTooltip((layer.feature.properties['WADMKC'] !== null?String('<div style="color: #000000; font-size: 8pt; font-family: \'Times New Roman\', sans-serif;">' + layer.feature.properties['WADMKC']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1'});
+            labels.push(layer);
+            totalMarkers += 1;
+              layer.added = true;
+              addLabel(layer, i);
+              i++;
+        });
+        resetLabels([layer_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1]);
+        map.on("zoomend", function(){
+            resetLabels([layer_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1]);
+        });
+        map.on("layeradd", function(){
+            resetLabels([layer_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1]);
+        });
+        map.on("layerremove", function(){
+            resetLabels([layer_BatasKecamatanBerdasarkanPersentaseDijualSeluruhnya_1]);
+        });
+        </script>
+    </body>
+</html>
